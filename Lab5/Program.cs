@@ -36,8 +36,19 @@ namespace Lab5
 
             WypiszNaglowek("Mapa (" + mapa.GetLength(0) + " x " + mapa.GetLength(1) + "):");
             WypiszDane(mapa);
+            Console.WriteLine();
+
+            //Zad4
+            WypiszNaglowek("Sortowanie bąbelkowe (zadanie 4):");
+            int[] kopiaBabelkowe = KopiujTablice(zlotoWTurach);
+            Console.Write("Przed sortowaniem: ");
+            WypiszDane(kopiaBabelkowe);
+
+            SortowanieBabelkowe(kopiaBabelkowe);
+            Console.Write("Po sortowaniu: ");
+            WypiszDane(kopiaBabelkowe);
             
-        }
+            }
 
         //Met1
         static void WypiszNaglowek(string tekst)
@@ -115,6 +126,40 @@ namespace Lab5
                     Console.Write(dane[i, j].ToString().PadRight(3));
                 }
                 Console.WriteLine();
+            }
+        }
+        //Met4
+        static int[] KopiujTablice(int[] dane)
+        {
+            int[] kopia = new int[dane.Length];
+            for (int i = 0; i < dane.Length; i++)
+            {
+                kopia[i] = dane[i];
+            }
+            return kopia;
+        }
+
+        static void SortowanieBabelkowe(int[] dane)
+        {
+            int dlugosc = dane.Length;
+            for (int i = 0; i < dlugosc - 1; i++)
+            {
+                bool czyZamieniono = false;
+                for (int j = 0; j < dlugosc - 1 - i; j++)
+                {
+                    if (dane[j] > dane[j + 1])
+                    {
+                        int tymczasowa = dane[j];
+                        dane[j] = dane[j + 1];
+                        dane[j + 1] = tymczasowa;
+                        czyZamieniono = true;
+                    }
+                }
+
+                if (!czyZamieniono)
+                {
+                    break;
+                }
             }
         }
         } 
