@@ -12,3 +12,4 @@
 /home/czimiczanga/Projekty/Lab5-6/Lab5/obj/Debug/net10.0/Lab5.pdb
 /home/czimiczanga/Projekty/Lab5-6/Lab5/obj/Debug/net10.0/Lab5.genruntimeconfig.cache
 /home/czimiczanga/Projekty/Lab5-6/Lab5/obj/Debug/net10.0/ref/Lab5.dll
+/home/czimiczanga/Projekty/Lab5-6/Lab5/obj/Debug/net10.0/Lab5.sourcelink.json
