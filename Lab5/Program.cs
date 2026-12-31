@@ -23,6 +23,20 @@ namespace Lab5
             Console.WriteLine("Suma: " + suma);
             Console.WriteLine("Średnia: " + srednia);
             Console.WriteLine("Maksimum: " + maksimum);
+
+            Console.WriteLine();
+
+            //Zad3
+            int[,] mapa =
+            {
+                { 5, 0, 12, 3 },
+                { 8, 15, 2, 0 },
+                { 4, 7, 20, 6 }
+            };
+
+            WypiszNaglowek("Mapa (" + mapa.GetLength(0) + " x " + mapa.GetLength(1) + "):");
+            WypiszDane(mapa);
+            
         }
 
         //Met1
@@ -87,6 +101,21 @@ namespace Lab5
                 }
             }
             return maksimum;
+        } 
+        //Met3
+        static void WypiszDane(int[,] dane)
+        {
+            int liczbaWierszy = dane.GetLength(0);
+            int liczbaKolumn = dane.GetLength(1);
+
+            for (int i = 0; i < liczbaWierszy; i++)
+            {
+                for (int j = 0; j < liczbaKolumn; j++)
+                {
+                    Console.Write(dane[i, j].ToString().PadRight(3));
+                }
+                Console.WriteLine();
+            }
         }
-    }
+        } 
 } 
