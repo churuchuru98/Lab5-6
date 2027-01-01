@@ -58,6 +58,35 @@ namespace Lab5
             SortowaniePrzezWybieranie(kopiaWybieranie);
             Console.Write("Po sortowaniu: ");
             WypiszDane(kopiaWybieranie);
+            Console.WriteLine();
+
+            //Zad6
+            int[,] dodatkowaMapa =
+            {
+                { 1, 2, 3, 4 },
+                { 5, 6, 7, 8 },
+                { 9, 10, 11, 12 }
+            };
+
+            int[,] mapaTransponowana = Transponuj(mapa);
+            WypiszNaglowek("Mapa po transpozycji (" + mapaTransponowana.GetLength(0) + " x " + mapaTransponowana.GetLength(1) + "):");
+            WypiszDane(mapaTransponowana);
+
+            Console.WriteLine();
+
+            WypiszNaglowek("Mapa (" + mapa.GetLength(0) + " x " + mapa.GetLength(1) + "):");
+            WypiszDane(mapa);
+
+            Console.WriteLine();
+
+            WypiszNaglowek("Dodatkowa mapa (" + dodatkowaMapa.GetLength(0) + " x " + dodatkowaMapa.GetLength(1) + "):");
+            WypiszDane(dodatkowaMapa);
+
+            Console.WriteLine();
+
+            int[,] sumaMacierzy = DodajMacierze(mapa, dodatkowaMapa);
+            WypiszNaglowek("Suma macierzy (" + sumaMacierzy.GetLength(0) + " x " + sumaMacierzy.GetLength(1) + "):");
+            WypiszDane(sumaMacierzy);
             
             }
 
@@ -194,6 +223,44 @@ namespace Lab5
                     dane[indeksMinimum] = tymczasowa;
                 }
             }
+        }//Met6
+        static int[,] Transponuj(int[,] dane)
+        {
+            int wiersze = dane.GetLength(0);
+            int kolumny = dane.GetLength(1);
+            int[,] wynik = new int[kolumny, wiersze];
+
+            for (int i = 0; i < wiersze; i++)
+            {
+                for (int j = 0; j < kolumny; j++)
+                {
+                    wynik[j, i] = dane[i, j];
+                }
+            }
+
+            return wynik;
+        }
+
+        static int[,] DodajMacierze(int[,] a, int[,] b)
+        {
+            if (a.GetLength(0) != b.GetLength(0) || a.GetLength(1) != b.GetLength(1))
+            {
+                throw new ArgumentException("Macierze muszą mieć identyczne wymiary, aby można je było dodać.");
+            }
+
+            int wiersze = a.GetLength(0);
+            int kolumny = a.GetLength(1);
+            int[,] wynik = new int[wiersze, kolumny];
+
+            for (int i = 0; i < wiersze; i++)
+            {
+                for (int j = 0; j < kolumny; j++)
+                {
+                    wynik[i, j] = a[i, j] + b[i, j];
+                }
+            }
+
+            return wynik;
         }
         } 
 } 
