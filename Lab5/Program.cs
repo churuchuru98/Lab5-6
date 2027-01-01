@@ -47,6 +47,17 @@ namespace Lab5
             SortowanieBabelkowe(kopiaBabelkowe);
             Console.Write("Po sortowaniu: ");
             WypiszDane(kopiaBabelkowe);
+            Console.WriteLine();
+
+            //Zad5
+            WypiszNaglowek("Sortowanie przez wybieranie (zadanie 5):");
+            int[] kopiaWybieranie = KopiujTablice(zlotoWTurach);
+            Console.Write("Przed sortowaniem: ");
+            WypiszDane(kopiaWybieranie);
+
+            SortowaniePrzezWybieranie(kopiaWybieranie);
+            Console.Write("Po sortowaniu: ");
+            WypiszDane(kopiaWybieranie);
             
             }
 
@@ -159,6 +170,28 @@ namespace Lab5
                 if (!czyZamieniono)
                 {
                     break;
+                }
+            }
+        }//Met5
+        static void SortowaniePrzezWybieranie(int[] dane)
+        {
+            int dlugosc = dane.Length;
+            for (int i = 0; i < dlugosc - 1; i++)
+            {
+                int indeksMinimum = i;
+                for (int j = i + 1; j < dlugosc; j++)
+                {
+                    if (dane[j] < dane[indeksMinimum])
+                    {
+                        indeksMinimum = j;
+                    }
+                }
+
+                if (indeksMinimum != i)
+                {
+                    int tymczasowa = dane[i];
+                    dane[i] = dane[indeksMinimum];
+                    dane[indeksMinimum] = tymczasowa;
                 }
             }
         }
